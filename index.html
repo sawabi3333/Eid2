@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>عيد فطر سعيد يا ولاء</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+background:linear-gradient(#020111,#191621);
+overflow:hidden;
+font-family:tahoma;
+text-align:center;
+color:white;
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+}
+
+.container{
+position:relative;
+z-index:2;
+top:40%;
+}
+
+h1{
+font-size:40px;
+}
+
+button{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:#ff4da6;
+color:white;
+cursor:pointer;
+}
+
+.message{
+display:none;
+font-size:26px;
+margin-top:20px;
+}
+
+.name{
+font-size:60px;
+color:#ffd700;
+margin-top:30px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #fff;}
+to{text-shadow:0 0 30px gold;}
+}
+
+.heart{
+position:absolute;
+color:red;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-800px);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="container">
+
+<h1>كل عام وأنتِ أجمل أعيادي يا ولاء ❤️</h1>
+
+<button onclick="start()">افتح مفاجأة العيد</button>
+
+<div class="message" id="msg">
+
+<p>
+عيد فطر سعيد يا حبيبتي ولاء 🌙  
+ربنا يجعل أيامك كلها سعادة  
+وكل عيد وإنتي أقرب لقلبي ❤️
+</p>
+
+<div class="name">ولاء ✨</div>
+
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8a5c8c7a6.mp3">
+</audio>
+
+<script>
+
+let canvas=document.getElementById("stars");
+let ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=[];
+
+for(let i=0;i<200;i++){
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:Math.random()*2
+});
+}
+
+function drawStars(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="white";
+
+stars.forEach(s=>{
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.size,0,Math.PI*2);
+ctx.fill();
+});
+
+requestAnimationFrame(drawStars);
+}
+
+drawStars();
+
+function start(){
+
+document.getElementById("msg").style.display="block";
+
+document.getElementById("music").play();
+
+createHearts();
+
+fireworks();
+
+}
+
+function createHearts(){
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.top="100%";
+
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},300);
+
+}
+
+function fireworks(){
+
+setInterval(()=>{
+
+for(let i=0;i<30;i++){
+
+ctx.fillStyle="hsl("+Math.random()*360+",100%,50%)";
+
+ctx.beginPath();
+
+ctx.arc(Math.random()*canvas.width,
+Math.random()*canvas.height,
+2,
+0,
+Math.PI*2);
+
+ctx.fill();
+
+}
+
+},500);
+
+}
+
+</script>
+
+</body>
+</html>
